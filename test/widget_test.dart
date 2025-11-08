@@ -21,4 +21,15 @@ void main() {
     expect(chat.messages.isEmpty, isTrue);
   });
 
+  testWidgets('Model download screen test', (WidgetTester tester) async {
+    // Build our app and trigger a frame.
+    await tester.pumpWidget(const ProviderScope(child: MyApp()));
+
+    // Tap the download icon.
+    await tester.tap(find.byIcon(Icons.download));
+    await tester.pumpAndSettle();
+
+    // Verify that the ModelDownloadScreen is rendered.
+    expect(find.text('Download Model'), findsOneWidget);
+  });
 }
