@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart';
 import 'package:flutter_chat_types/flutter_chat_types.dart' as types;
 import 'package:uuid/uuid.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 final messagesProvider = StateProvider<List<types.Message>>((ref) => []);
 
@@ -33,7 +34,7 @@ class ChatPage extends ConsumerWidget {
     final messages = ref.watch(messagesProvider);
     final user = const types.User(id: 'user');
 
-    void _handleSendPressed(types.PartialText message) {
+    void _handleSendPressed(types.PartialText message) async {
       final textMessage = types.TextMessage(
         author: user,
         createdAt: DateTime.now().millisecondsSinceEpoch,
@@ -42,9 +43,20 @@ class ChatPage extends ConsumerWidget {
       );
 
       ref.read(messagesProvider.notifier).state = [
-        ...messages,
         textMessage,
+        ...messages,
       ];
+
+      final command = message.text.split(' ').first;
+      switch (command) {
+        case '/search':
+          final query = message.text.replaceFirst('/search', '').trim();
+          final url = Uri.parse('https://www.google.com/search?q=$query');
+          if (await canLaunchUrl(url)) {
+            await launchUrl(url);
+          }
+          break;
+      }
     }
 
     return Scaffold(

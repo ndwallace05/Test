@@ -20,4 +20,5 @@ void main() {
     final chat = tester.widget<Chat>(find.byType(Chat));
     expect(chat.messages.isEmpty, isTrue);
   });
+
 }

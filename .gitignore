@@ -9,6 +9,9 @@
 .buildlog/
 .history
 .svn/
+.dart_tool/
+/ios/Flutter/ephemeral/
+/macos/Flutter/ephemeral/
 .swiftpm/
 migrate_working_dir/
 
