@@ -51,6 +51,16 @@ class ChatPage extends ConsumerWidget {
       switch (command) {
         case '/search':
           final query = message.text.replaceFirst('/search', '').trim();
+          final searchMessage = types.TextMessage(
+            author: const types.User(id: 'system'),
+            createdAt: DateTime.now().millisecondsSinceEpoch,
+            id: const Uuid().v4(),
+            text: 'Searching for: $query',
+          );
+          ref.read(messagesProvider.notifier).state = [
+            searchMessage,
+            ...ref.read(messagesProvider),
+          ];
           final url = Uri.parse('https://www.google.com/search?q=$query');
           if (await canLaunchUrl(url)) {
             await launchUrl(url);
